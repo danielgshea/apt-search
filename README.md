@@ -1,6 +1,6 @@
 # NYC Apartment Search Agent
 
-An interactive apartment search assistant powered by [LangChain Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) and [Tavily](https://tavily.com) web search. Uses Ollama with `gemma4:e4b` for local LLM inference.
+An interactive apartment search assistant powered by [LangChain Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) and [Tavily](https://tavily.com) web search. Uses Anthropic's Claude Sonnet 4.6 for LLM inference.
 
 ## Features
 
@@ -13,19 +13,13 @@ An interactive apartment search assistant powered by [LangChain Deep Agents](htt
 ## Prerequisites
 
 - Python 3.11+
-- [Ollama](https://ollama.ai) running locally with `gemma4:e4b` pulled
+- An [Anthropic API key](https://console.anthropic.com)
 - A [Tavily API key](https://tavily.com) (free tier works)
 - A [LangSmith API key](https://smith.langchain.com) (free tier works)
 
 ## Setup
 
-### 1. Pull the Ollama model
-
-```bash
-ollama pull gemma4:e4b
-```
-
-### 2. Install dependencies
+### 1. Install dependencies
 
 ```bash
 pip install -e .
@@ -37,18 +31,19 @@ Or with uv:
 uv sync
 ```
 
-### 3. Configure API keys
+### 2. Configure API keys
 
 Edit the `.env` file with your actual keys:
 
 ```env
+ANTHROPIC_API_KEY=sk-ant-your-actual-key
 TAVILY_API_KEY=tvly-your-actual-key
 LANGSMITH_API_KEY=lsv2-your-actual-key
 LANGSMITH_TRACING=true
 LANGSMITH_PROJECT=apt-search
 ```
 
-### 4. Run the agent
+### 3. Run the agent
 
 ```bash
 python agent.py
