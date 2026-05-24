@@ -1,0 +1,16 @@
+[project]
+name = "apt-search"
+version = "0.1.0"
+description = "NYC apartment search agent powered by LangChain Deep Agents and Tavily"
+requires-python = ">=3.11"
+dependencies = [
+    "deepagents",
+    "langchain-anthropic",
+    "tavily-python",
+    "python-dotenv",
+    "rich>=13.7",
+    "prompt-toolkit>=3.0",
+]
+
+[project.scripts]
+apt-search = "main:main"
